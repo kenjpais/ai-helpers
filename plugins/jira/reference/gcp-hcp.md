@@ -8,17 +8,17 @@ Team-specific conventions for GCP HCP (Hypershift on GKE) issues in the GCP proj
 |-------|-------|
 | **Project Key** | GCP |
 | **Project Name** | GCP Hosted Control Planes (Hypershift on GKE) |
-| **Issue Types** | Story, Epic, Task, Bug, Feature Request |
+| **Issue Types** | Story, Epic, Task, Bug, Feature, Initiative, Feature Request |
 
 ## Custom Fields
 
 | Field | Custom Field ID | Usage | Example |
 |-------|-----------------|-------|---------|
 | **Epic Name** | `customfield_10011` | Required for Epics | `"Multi-cluster metrics aggregation"` |
-| **Epic Link** | `customfield_10014` | Link Story/Task → Epic | `"GCP-456"` |
-| **Parent Link** | `customfield_10018` | Link Epic → Feature | `"GCP-100"` |
 | **Story Points** | `customfield_10028` | Fibonacci scale: 0, 1, 2, 3, 5, 8, 13 | `3.0` |
 | **Blocked** | `customfield_10517` | Mark issue as blocked | `{"value": "True"}` |
+| **Architect** | `customfield_10467` | Single user; technical lead for a Feature or Initiative. Named during Refinement. | `{"accountId": "..."}` |
+| **Product Manager** | `customfield_10469` | Single user; PM accountable for the product perspective. Named during Refinement. | `{"accountId": "..."}` |
 
 ## Components
 
@@ -35,18 +35,14 @@ Components are **optional** — only specify if work clearly fits. Do not reques
 
 | Issue Type | Key Fields |
 |---|---|
-| Story / Task | `customfield_10014` (Epic Link): parent epic key; `customfield_10028` (Story Points): float, auto-estimated per Sizing Guide; `priority`: `{"name": "Normal"}` (omit unless user specifies) |
-| Epic | `customfield_10011` (Epic Name): must match summary. Do NOT include parent link at creation — add via separate `editJiraIssue` call |
-| Feature | No type-specific custom fields required |
+| Story / Task | `customfield_10028` (Story Points): float, auto-estimated per Sizing Guide; `priority`: `{"name": "Normal"}` (omit unless user specifies) |
+| Epic | `customfield_10011` (Epic Name): must match summary |
+| Feature | `customfield_10467` (Architect): single user, named during Refinement; `customfield_10469` (Product Manager): single user, named during Refinement |
+| Initiative | `customfield_10467` (Architect): single user, named during Refinement; `customfield_10469` (Product Manager): single user, named during Refinement |
 
 **Story Points:** Auto-estimate using the Sizing Guide below. Set `customfield_10028` as float. For estimates of 8+, recommend splitting.
 
 **Priority:** Ask user before setting. Reference the Priority Scheme below. If unset, default is Normal.
-
-## Epic Linking
-
-1. Create the Epic first via `createJiraIssue` WITHOUT the parent link field
-2. Link to Feature in a separate call: `editJiraIssue` to set `customfield_10018` to the Feature key
 
 ## Team Standards
 
@@ -154,6 +150,32 @@ Features represent high-level capabilities spanning multiple sprints, decomposin
 
 Sections: Context, Scope (included + not included), Technical Approach (optional), Dependencies, Acceptance Criteria, Metadata (Epics, Priority, Demo Critical, Size Estimate, DRI)
 
+### Initiative Template
+
+Source: [jira-initiative-template.md](https://github.com/openshift-online/gcp-hcp/blob/main/docs/jira-initiative-template.md)
+
+Initiatives represent internal/architectural work at the same hierarchy as Features — non-customer-facing. Use for architectural improvements, process improvements, and engineering enablement.
+
+**Hierarchy**: Outcome → **Initiative** → Epic → Story
+
+**Title format**: [Action Verb] + [Capability]
+
+Sections: Problem Statement, Proposed Approach, Internal Impact, Success Criteria, Scope and Epics, Timeline and Milestones, plus project-specific metadata
+
+### Risk Template
+
+Source: [jira-risk-template.md](https://github.com/openshift-online/gcp-hcp/blob/main/docs/jira-risk-template.md)
+
+Risks track uncertain future events that could negatively affect the project. Use the Risk issue type (not a Story or Task) when there is genuine uncertainty about whether/how the event will occur and the trigger is outside the team's full control.
+
+**Summary format**: `<event> could <consequence> due to <root cause>`
+
+**Description format**: italic inline labels — `_What could go wrong:_`, `_What triggers it:_`, `_What would be affected:_`, `_Mitigation/contingency plan:_` (optional), `_Originally raised: YYYY-MM-DD. Raised by: Name._`
+
+**Required fields**: Risk Probability (`customfield_10642`), Risk Impact (`customfield_10842`) — set via fetched option IDs, not value names. Risk Score (`customfield_10976`) and Risk Score Assessment (`customfield_10974`) are auto-calculated by ScriptRunner; do not set them.
+
+See [risk-tracking-process.md](https://github.com/openshift-online/gcp-hcp/blob/main/docs/risk-tracking-process.md) for probability/impact scales, qualifying criteria, and lifecycle workflow.
+
 ### Definition of Done
 
 Source: [definition-of-done.md](https://github.com/openshift-online/gcp-hcp/blob/main/docs/definition-of-done.md)
@@ -207,6 +229,8 @@ Sections of this reference file are sourced from upstream files in openshift-onl
 | Task Template | docs/jira-task-template.md |
 | Epic Template | docs/jira-epic-template.md |
 | Feature Template | docs/jira-feature-template.md |
+| Initiative Template | docs/jira-initiative-template.md |
+| Risk Template | docs/jira-risk-template.md |
 | Definition of Done | docs/definition-of-done.md |
 | Priority Scheme (OJA-PRIS-001) | Red Hat internal (team-agnostic) |
 

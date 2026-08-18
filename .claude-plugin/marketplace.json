@@ -1,7 +1,7 @@
 {
   "name": "ai-helpers",
   "owner": {
-    "name": "kenjpais"
+    "name": "openshift-eng"
   },
   "plugins": [
     {
@@ -35,6 +35,23 @@
       ]
     },
     {
+      "name": "patternfly",
+      "source": {
+        "source": "github",
+        "repo": "rh-uxd/ai-helpers",
+        "path": "plugins/patternfly"
+      },
+      "description": "PatternFly development tools from the UXD team \u2014 component scaffolding, design guidance, auditing, migration, test generation, and an MCP server.",
+      "category": "development",
+      "keywords": [
+        "patternfly",
+        "uxd",
+        "react",
+        "design",
+        "mcp"
+      ]
+    },
+    {
       "name": "git",
       "source": "./plugins/git",
       "description": "Git Plugin",
@@ -50,7 +67,7 @@
       "name": "github",
       "source": "./plugins/github",
       "description": "GitHub utilities for image uploads, asset management, and PR automation",
-      "version": "0.1.0",
+      "version": "0.3.0",
       "category": "tooling",
       "keywords": [
         "github",
@@ -75,7 +92,7 @@
       "name": "jira",
       "source": "./plugins/jira",
       "description": "A plugin to automate tasks with Jira",
-      "version": "0.8.1",
+      "version": "0.9.2",
       "category": "productivity",
       "keywords": [
         "jira",
@@ -88,7 +105,7 @@
       "name": "ci",
       "source": "./plugins/ci",
       "description": "A plugin to work with OpenShift CI and analyze Prow job results",
-      "version": "0.0.54",
+      "version": "0.0.85",
       "category": "ci",
       "keywords": [
         "prow",
@@ -117,7 +134,7 @@
       "name": "teams",
       "source": "./plugins/teams",
       "description": "Team structure knowledge and health analysis commands for OpenShift teams",
-      "version": "0.0.15",
+      "version": "0.0.16",
       "category": "productivity",
       "keywords": [
         "teams",
@@ -155,7 +172,7 @@
       "name": "utils",
       "source": "./plugins/utils",
       "description": "A generic utilities plugin serving as a catch-all for various helper commands",
-      "version": "0.0.12",
+      "version": "0.0.13",
       "category": "tooling",
       "keywords": [
         "utilities",
@@ -217,7 +234,7 @@
       "name": "openshift",
       "source": "./plugins/openshift",
       "description": "OpenShift development utilities and helpers",
-      "version": "0.0.6",
+      "version": "0.0.7",
       "category": "openshift",
       "keywords": [
         "openshift",
@@ -316,7 +333,56 @@
       "name": "node-cve",
       "source": "./plugins/node-cve",
       "description": "CVE triage for OpenShift Node team components",
-      "version": "0.0.3"
+      "version": "0.0.7",
+      "category": "openshift",
+      "keywords": [
+        "openshift",
+        "cve",
+        "vulnerability",
+        "triage",
+        "node"
+      ]
+    },
+    {
+      "name": "node-onboarding",
+      "source": "./plugins/node-onboarding",
+      "description": "Interactive onboarding workflows for new OpenShift Node team members",
+      "version": "0.0.2",
+      "category": "openshift",
+      "keywords": [
+        "openshift",
+        "node",
+        "onboarding",
+        "setup"
+      ]
+    },
+    {
+      "name": "node-rpm",
+      "source": "./plugins/node-rpm",
+      "description": "RPM package management for OpenShift Node team components",
+      "version": "0.0.2",
+      "category": "openshift",
+      "keywords": [
+        "openshift",
+        "node",
+        "rpm",
+        "bump",
+        "cri-tools"
+      ]
+    },
+    {
+      "name": "node-bug",
+      "source": "./plugins/node-bug",
+      "description": "Node-specific bug triage, sub-team routing, and assignment suggestions for OpenShift Node team components",
+      "version": "0.0.2",
+      "category": "openshift",
+      "keywords": [
+        "openshift",
+        "node",
+        "bugs",
+        "triage",
+        "jira"
+      ]
     },
     {
       "name": "bigquery",
@@ -347,8 +413,8 @@
     {
       "name": "code-review",
       "source": "./plugins/code-review",
-      "description": "Automated code quality review with language-aware analysis for pre-commit verification",
-      "version": "0.0.11",
+      "description": "Automated code quality review with language-aware analysis, pre-commit verification, and multi-specialist deep review",
+      "version": "0.0.16",
       "category": "development",
       "keywords": [
         "code-review",
@@ -435,7 +501,7 @@
       "name": "openshift-developer",
       "source": "./plugins/openshift-developer",
       "description": "Bundle of curated plugins, skills, and MCP servers useful to any OpenShift engineer",
-      "version": "1.1.5",
+      "version": "1.1.15",
       "category": "bundle",
       "keywords": [
         "openshift",
@@ -447,7 +513,7 @@
       "name": "node-team",
       "source": "./plugins/node-team",
       "description": "OpenShift Node team assistant for development, deployment, debugging, and workflow tasks",
-      "version": "0.16.0",
+      "version": "1.0.0",
       "category": "openshift",
       "keywords": [
         "openshift",
@@ -474,7 +540,7 @@
       "name": "agentic-docs",
       "source": "./plugins/agentic-docs",
       "description": "Create and maintain AI-optimized documentation for OpenShift",
-      "version": "1.0.0"
+      "version": "1.5.0"
     },
     {
       "name": "metrics",
@@ -491,6 +557,20 @@
         "documentation-effectiveness",
         "mlflow",
         "observability"
+      ]
+    },
+    {
+      "name": "nid-team",
+      "source": "./plugins/nid-team",
+      "description": "Development and workflow tools for the Network Ingress & DNS team",
+      "version": "0.1.1",
+      "category": "development",
+      "keywords": [
+        "nid",
+        "ingress",
+        "dns",
+        "pr-triage",
+        "team-tools"
       ]
     }
   ]

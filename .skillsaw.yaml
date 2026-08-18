@@ -1,6 +1,6 @@
 # skillsaw configuration
 # https://github.com/stbenjam/skillsaw
-version: "0.14.0"
+version: "0.14.1"
 strict: true
 
 rules:
@@ -16,6 +16,7 @@ rules:
       - "bash ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/notify.sh '🔔 Claude Code' 'Claude needs your input'"
       - "bash ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/notify.sh '✅ Claude Code' 'Claude finished your task'"
       - "${CLAUDE_PLUGIN_ROOT}/scripts/ensure-precommit.sh"
+      - "${CLAUDE_PLUGIN_ROOT}/hooks/stop-hook.sh"
       - "bash ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/start-collector.sh"
       - "bash ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/stop-collector.sh"
   settings-dangerous:
@@ -101,11 +102,21 @@ rules:
     enabled: true
     severity: error
 
+  # Eval case directories must be named case-NNNN (no answer-leaking slug)
+  eval-case-name:
+    enabled: true
+    severity: error
+  # Every eval case must be registered in its eval's README index
+  eval-case-registered:
+    enabled: true
+    severity: error
+
 # Load custom rules from these files
 custom-rules:
   - ".skillsaw/plugindocs_rule.py"
   - ".skillsaw/owners_rule.py"
   - ".skillsaw/opencode_color_rule.py"
+  - ".skillsaw/eval_case_rule.py"
 
 # Exclude patterns (glob format)
 # Use exclude: [] to disable all excludes including defaults
